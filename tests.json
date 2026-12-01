@@ -1,0 +1,452 @@
+[
+  {
+    "id": 1,
+    "split": "dev",
+    "type": "fact",
+    "question": "Within how many days must an expense claim be submitted?",
+    "source": "01_expense_reimbursement_policy.md",
+    "keywords": [
+      "30"
+    ]
+  },
+  {
+    "id": 2,
+    "split": "dev",
+    "type": "fact",
+    "question": "What is the per diem for domestic travel?",
+    "source": "02_travel_policy.md",
+    "keywords": [
+      "1200"
+    ]
+  },
+  {
+    "id": 3,
+    "split": "dev",
+    "type": "code",
+    "question": "What does error OIC-SUB-1042 mean?",
+    "source": "07_oic_integration_runbook.md",
+    "keywords": [
+      [
+        "customer"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "split": "dev",
+    "type": "paraphrase",
+    "question": "How much can I spend on a client lunch?",
+    "source": "01_expense_reimbursement_policy.md",
+    "keywords": [
+      "2500"
+    ]
+  },
+  {
+    "id": 5,
+    "split": "dev",
+    "type": "trap",
+    "question": "What is the daily meal allowance when travelling abroad?",
+    "source": "02_travel_policy.md",
+    "keywords": [
+      "50"
+    ]
+  },
+  {
+    "id": 6,
+    "split": "dev",
+    "type": "fact",
+    "question": "Who must approve a purchase order worth INR 15,00,000?",
+    "source": "03_procurement_and_purchase_orders.md",
+    "keywords": [
+      [
+        "cfo",
+        "chief financial officer"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "split": "dev",
+    "type": "code",
+    "question": "Should I resubmit an order that failed with OIC-SUB-5003?",
+    "source": "07_oic_integration_runbook.md",
+    "keywords": [
+      [
+        "once"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "split": "dev",
+    "type": "fact",
+    "question": "How often does the Salesforce to Oracle subscription sync run?",
+    "source": "07_oic_integration_runbook.md",
+    "keywords": [
+      "15"
+    ]
+  },
+  {
+    "id": 9,
+    "split": "dev",
+    "type": "paraphrase",
+    "question": "How many vacation days can I carry over to next year?",
+    "source": "10_leave_and_attendance_policy.md",
+    "keywords": [
+      "10"
+    ]
+  },
+  {
+    "id": 10,
+    "split": "dev",
+    "type": "fact",
+    "question": "What are the standard payment terms for vendor invoices?",
+    "source": "04_invoice_processing_ap.md",
+    "keywords": [
+      "45"
+    ]
+  },
+  {
+    "id": 11,
+    "split": "dev",
+    "type": "fact",
+    "question": "By which business day must the monthly books be closed?",
+    "source": "05_month_end_close.md",
+    "keywords": [
+      [
+        "bd5",
+        "business day 5"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "split": "dev",
+    "type": "fact",
+    "question": "How much notice must a customer give to stop a subscription from auto-renewing?",
+    "source": "06_subscription_billing_and_revenue.md",
+    "keywords": [
+      "30"
+    ]
+  },
+  {
+    "id": 13,
+    "split": "dev",
+    "type": "trap",
+    "question": "Within how many days of returning must I settle a travel advance?",
+    "source": "02_travel_policy.md",
+    "keywords": [
+      "15"
+    ]
+  },
+  {
+    "id": 14,
+    "split": "dev",
+    "type": "fact",
+    "question": "What documents does a foreign vendor need to provide?",
+    "source": "09_vendor_onboarding.md",
+    "keywords": [
+      [
+        "10f"
+      ],
+      [
+        "tax residency"
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "split": "dev",
+    "type": "trap",
+    "question": "Can I paste customer financial data into a free AI tool?",
+    "source": "08_data_access_and_security_policy.md",
+    "keywords": [
+      [
+        "no",
+        "must not",
+        "not allowed",
+        "cannot"
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "split": "dev",
+    "type": "cross",
+    "question": "If I take a client to dinner during a business trip, which policy covers the cost?",
+    "source": "02_travel_policy.md",
+    "keywords": [
+      [
+        "fin-exp-01",
+        "expense reimbursement"
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "split": "dev",
+    "type": "fact",
+    "question": "What is the monthly price of the PRO plan?",
+    "source": "06_subscription_billing_and_revenue.md",
+    "keywords": [
+      "2999"
+    ]
+  },
+  {
+    "id": 18,
+    "split": "dev",
+    "type": "unanswerable",
+    "question": "What is the company's maternity leave policy?"
+  },
+  {
+    "id": 19,
+    "split": "dev",
+    "type": "unanswerable",
+    "question": "How many employees does Nimbus Cloud have?"
+  },
+  {
+    "id": 20,
+    "split": "dev",
+    "type": "trap",
+    "question": "What is the reimbursement limit for gym memberships?",
+    "source": "01_expense_reimbursement_policy.md",
+    "keywords": [
+      [
+        "not reimbursable",
+        "non-reimbursable",
+        "not reimbursed",
+        "cannot",
+        "no reimbursement",
+        "not covered"
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "split": "dev",
+    "type": "code",
+    "question": "How many times can a failed OIC instance be resubmitted?",
+    "source": "07_oic_integration_runbook.md",
+    "keywords": [
+      [
+        "3",
+        "three"
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "split": "dev",
+    "type": "fact",
+    "question": "What is the quantity tolerance in the three-way match?",
+    "source": "04_invoice_processing_ap.md",
+    "keywords": [
+      [
+        "no tolerance",
+        "no quantity tolerance",
+        "zero",
+        "must not exceed",
+        "cannot exceed"
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "split": "dev",
+    "type": "fact",
+    "question": "When does the CFO review the management pack?",
+    "source": "05_month_end_close.md",
+    "keywords": [
+      [
+        "bd7",
+        "business day 7"
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "split": "dev",
+    "type": "unanswerable",
+    "question": "What is the interest rate on employee loans?"
+  },
+  {
+    "id": 25,
+    "split": "test",
+    "type": "fact",
+    "question": "What is the hotel limit per night in Jaipur?",
+    "source": "02_travel_policy.md",
+    "keywords": [
+      "4500"
+    ]
+  },
+  {
+    "id": 26,
+    "split": "test",
+    "type": "fact",
+    "question": "Who approves an expense claim of INR 35,000?",
+    "source": "01_expense_reimbursement_policy.md",
+    "keywords": [
+      [
+        "department head"
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "split": "test",
+    "type": "code",
+    "question": "What should I do when an order fails with OIC-SUB-2210?",
+    "source": "07_oic_integration_runbook.md",
+    "keywords": [
+      [
+        "salesforce"
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "split": "test",
+    "type": "code",
+    "question": "What is the fix for error OIC-SUB-4401?",
+    "source": "07_oic_integration_runbook.md",
+    "keywords": [
+      [
+        "credential"
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "split": "test",
+    "type": "paraphrase",
+    "question": "How many sick days do I get per year?",
+    "source": "10_leave_and_attendance_policy.md",
+    "keywords": [
+      "6"
+    ]
+  },
+  {
+    "id": 30,
+    "split": "test",
+    "type": "paraphrase",
+    "question": "How far in advance do I need to book flights?",
+    "source": "02_travel_policy.md",
+    "keywords": [
+      [
+        "7",
+        "seven"
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "split": "test",
+    "type": "trap",
+    "question": "How quickly must a suspected data leak be reported?",
+    "source": "08_data_access_and_security_policy.md",
+    "keywords": [
+      [
+        "2 hours",
+        "two hours"
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "split": "test",
+    "type": "fact",
+    "question": "How many quotations are needed for a purchase of INR 8,00,000?",
+    "source": "03_procurement_and_purchase_orders.md",
+    "keywords": [
+      [
+        "3",
+        "three"
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "split": "test",
+    "type": "fact",
+    "question": "On which days are vendor payment runs?",
+    "source": "04_invoice_processing_ap.md",
+    "keywords": [
+      "tuesday",
+      "friday"
+    ]
+  },
+  {
+    "id": 34,
+    "split": "test",
+    "type": "fact",
+    "question": "What happens to accruals at the start of the next period?",
+    "source": "05_month_end_close.md",
+    "keywords": [
+      [
+        "revers"
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "split": "test",
+    "type": "fact",
+    "question": "How long does standard vendor onboarding take?",
+    "source": "09_vendor_onboarding.md",
+    "keywords": [
+      [
+        "5",
+        "five"
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "split": "test",
+    "type": "fact",
+    "question": "How are mid-month plan upgrades billed?",
+    "source": "06_subscription_billing_and_revenue.md",
+    "keywords": [
+      [
+        "pro-rata",
+        "prorata",
+        "pro rata"
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "split": "test",
+    "type": "code",
+    "question": "When should a failed integration order be escalated to the integration lead?",
+    "source": "07_oic_integration_runbook.md",
+    "keywords": [
+      [
+        "4 hours",
+        "four hours"
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "split": "test",
+    "type": "unanswerable",
+    "question": "What is the dress code at Nimbus Cloud?"
+  },
+  {
+    "id": 39,
+    "split": "test",
+    "type": "unanswerable",
+    "question": "Which bank does Nimbus Cloud use for payroll?"
+  },
+  {
+    "id": 40,
+    "split": "test",
+    "type": "trap",
+    "question": "How often must service account passwords be rotated?",
+    "source": "08_data_access_and_security_policy.md",
+    "keywords": [
+      "90"
+    ]
+  }
+]
