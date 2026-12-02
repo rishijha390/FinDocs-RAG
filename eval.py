@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 import ingest
-from rag import answer, MODEL, TOP_K
+from rag import answer, MODEL, TOP_K, FILTER_SUPERSEDED
 
 IDK = "i don't know"
 
@@ -37,7 +37,8 @@ def cited_files(ans, sources):
 SPLIT = sys.argv[1] if len(sys.argv) > 1 else "dev"
 tests = [t for t in json.loads(Path("tests.json").read_text(encoding="utf-8"))
          if SPLIT == "all" or t["split"] == SPLIT]
-config = {"chunk_size": ingest.CHUNK_SIZE, "overlap": ingest.OVERLAP, "top_k": TOP_K}
+config = {"chunking": ingest.CHUNKING, "add_title": ingest.ADD_TITLE,
+          "filter_superseded": FILTER_SUPERSEDED, "top_k": TOP_K}
 print(f"Running {len(tests)} tests from split: {SPLIT}")
 print(f"Config: {config}  (re-run ingest.py after changing chunk settings)\n")
 

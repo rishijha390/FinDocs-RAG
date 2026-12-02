@@ -1,40 +1,85 @@
+import re
 import chromadb
 from pathlib import Path
 
 DOCS_DIR = Path("docs")
 DB_DIR = "chroma_db"
 COLLECTION = "findocs"
-CHUNK_SIZE = 500   # characters per chunk
-OVERLAP = 100      # characters repeated between neighbouring chunks
+
+# ---- Phase 4 switches ----
+CHUNKING = "section"   # "fixed" or "section"
+ADD_TITLE = True       # prefix each section chunk with its document title
+CHUNK_SIZE = 500       # used only when CHUNKING = "fixed"
+OVERLAP = 100
 
 
-def chunk_text(text, size=CHUNK_SIZE, overlap=OVERLAP):
+def doc_metadata(text):
+    """Read status and audience from the document's header line."""
+    header = text.splitlines()[1] if len(text.splitlines()) > 1 else ""
+    status = "superseded" if "SUPERSEDED" in header.upper() else "current"
+    m = re.search(r"Applies to:\s*(.+)$", header)
+    applies_to = m.group(1).strip() if m else "all employees"
+    return {"status": status, "applies_to": applies_to}
+
+
+def chunk_fixed(text, size=CHUNK_SIZE, overlap=OVERLAP):
     chunks, start = [], 0
     while start < len(text):
-        chunks.append(text[start:start + size])
+        chunks.append(("", text[start:start + size]))
         start += size - overlap
     return chunks
+
+
+def chunk_sections(text, add_title=ADD_TITLE):
+    """One chunk per '## ' section, so tables and lists are never split."""
+    lines = text.splitlines()
+    title = lines[0].lstrip("# ").strip()
+    header = lines[1].strip() if len(lines) > 1 else ""
+    sections, heading, current = [], "Header", [header] if header else []
+    for line in lines[2:]:
+        if line.startswith("## "):
+            if any(l.strip() for l in current):
+                sections.append((heading, "\n".join(current).strip()))
+            heading, current = line[3:].strip(), [line]
+        else:
+            current.append(line)
+    if any(l.strip() for l in current):
+        sections.append((heading, "\n".join(current).strip()))
+    if add_title:
+        # contextual header: every chunk carries its title, version, date and status
+        return [(h, f"{title}\n{header}\n{body}") if h != "Header" else (h, f"{title}\n{body}")
+                for h, body in sections]
+    return sections
 
 
 def main():
     client = chromadb.PersistentClient(path=DB_DIR)
     try:
-        client.delete_collection(COLLECTION)  # start fresh on every run
+        client.delete_collection(COLLECTION)
     except Exception:
         pass
     collection = client.create_collection(COLLECTION)
 
     files = sorted(DOCS_DIR.glob("*.md"))
+    if not files:
+        raise SystemExit(f"No .md files found in '{DOCS_DIR.resolve()}'. Check the docs folder.")
+
     ids, docs, metas = [], [], []
+    counts = {"current": 0, "superseded": 0}
     for path in files:
         text = path.read_text(encoding="utf-8")
-        for i, chunk in enumerate(chunk_text(text)):
+        meta = doc_metadata(text)
+        counts[meta["status"]] += 1
+        pieces = chunk_fixed(text) if CHUNKING == "fixed" else chunk_sections(text)
+        for i, (section, chunk) in enumerate(pieces):
             ids.append(f"{path.stem}-{i}")
             docs.append(chunk)
-            metas.append({"source": path.name, "chunk": i})
+            metas.append({"source": path.name, "chunk": i, "section": section, **meta})
 
     collection.add(ids=ids, documents=docs, metadatas=metas)
-    print(f"Indexed {len(ids)} chunks from {len(files)} documents into '{DB_DIR}'")
+    print(f"Indexed {len(ids)} chunks from {len(files)} documents "
+          f"({counts['current']} current, {counts['superseded']} superseded; "
+          f"chunking={CHUNKING}, add_title={ADD_TITLE})")
 
 
 if __name__ == "__main__":

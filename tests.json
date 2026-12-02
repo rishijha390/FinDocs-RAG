@@ -448,5 +448,45 @@
     "keywords": [
       "90"
     ]
+  },
+    {
+    "id": 41,
+    "split": "dev",
+    "type": "audience",
+    "question": "What is the daily per diem for domestic travel for US office employees?",
+    "source": "12_us_office_travel_policy.md",
+    "keywords": ["75"]
+  },
+  {
+    "id": 42,
+    "split": "dev",
+    "type": "audience",
+    "question": "How much can a contractor spend on a client meal?",
+    "source": "13_contractor_expense_policy.md",
+    "keywords": ["1500"]
+  },
+  {
+    "id": 43,
+    "split": "dev",
+    "type": "historical",
+    "question": "What was the metro city hotel limit in the travel policy before April 2026?",
+    "source": "11_travel_policy_v2_3_superseded.md",
+    "keywords": ["6000"]
+  },
+  {
+    "id": 44,
+    "split": "test",
+    "type": "audience",
+    "question": "How far in advance must US office employees book flights?",
+    "source": "12_us_office_travel_policy.md",
+    "keywords": [["14", "fourteen"]]
+  },
+  {
+    "id": 45,
+    "split": "test",
+    "type": "audience",
+    "question": "Are certifications reimbursed for contractors?",
+    "source": "13_contractor_expense_policy.md",
+    "keywords": [["not reimbursed", "no", "not covered"]]
   }
 ]

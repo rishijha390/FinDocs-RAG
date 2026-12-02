@@ -1,0 +1,595 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "split": "dev",
+  "config": {
+    "chunking": "section",
+    "add_title": false,
+    "chunk_size": 500,
+    "overlap": 100,
+    "top_k": 5
+  },
+  "results": [
+    {
+      "id": 1,
+      "split": "dev",
+      "type": "fact",
+      "question": "Within how many days must an expense claim be submitted?",
+      "source": "01_expense_reimbursement_policy.md",
+      "keywords": [
+        "30"
+      ],
+      "answer": "Expense claims must be submitted within 30 calendar days of the expense date [1].",
+      "retrieved": [
+        "01_expense_reimbursement_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "04_invoice_processing_ap.md",
+        "05_month_end_close.md",
+        "02_travel_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 2,
+      "split": "dev",
+      "type": "fact",
+      "question": "What is the per diem for domestic travel?",
+      "source": "02_travel_policy.md",
+      "keywords": [
+        "1200"
+      ],
+      "answer": "The per diem for domestic travel is INR 1,200 per day for meals and local expenses, with no receipts required [1].",
+      "retrieved": [
+        "02_travel_policy.md",
+        "02_travel_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "02_travel_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 3,
+      "split": "dev",
+      "type": "code",
+      "question": "What does error OIC-SUB-1042 mean?",
+      "source": "07_oic_integration_runbook.md",
+      "keywords": [
+        [
+          "customer"
+        ]
+      ],
+      "answer": "Error OIC-SUB-1042 means \"Customer account not found,\" indicating that the Salesforce account has no matching customer in Oracle [1].",
+      "retrieved": [
+        "07_oic_integration_runbook.md",
+        "07_oic_integration_runbook.md",
+        "07_oic_integration_runbook.md",
+        "05_month_end_close.md",
+        "07_oic_integration_runbook.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 4,
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "How much can I spend on a client lunch?",
+      "source": "01_expense_reimbursement_policy.md",
+      "keywords": [
+        "2500"
+      ],
+      "answer": "You can spend up to INR 2,500 per person per meal on client meals, provided the client's name and company are recorded on the claim [1].",
+      "retrieved": [
+        "01_expense_reimbursement_policy.md",
+        "02_travel_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "03_procurement_and_purchase_orders.md",
+        "02_travel_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 5,
+      "split": "dev",
+      "type": "trap",
+      "question": "What is the daily meal allowance when travelling abroad?",
+      "source": "02_travel_policy.md",
+      "keywords": [
+        "50"
+      ],
+      "answer": "The daily meal allowance (per diem) for international travel is USD 50 per day [1].",
+      "retrieved": [
+        "02_travel_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "10_leave_and_attendance_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "02_travel_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 6,
+      "split": "dev",
+      "type": "fact",
+      "question": "Who must approve a purchase order worth INR 15,00,000?",
+      "source": "03_procurement_and_purchase_orders.md",
+      "keywords": [
+        [
+          "cfo",
+          "chief financial officer"
+        ]
+      ],
+      "answer": "A purchase order above INR 10,00,000 must be approved by the department head, the Head of Procurement, and the Chief Financial Officer (CFO) [4].",
+      "retrieved": [
+        "03_procurement_and_purchase_orders.md",
+        "03_procurement_and_purchase_orders.md",
+        "01_expense_reimbursement_policy.md",
+        "03_procurement_and_purchase_orders.md",
+        "03_procurement_and_purchase_orders.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 7,
+      "split": "dev",
+      "type": "code",
+      "question": "Should I resubmit an order that failed with OIC-SUB-5003?",
+      "source": "07_oic_integration_runbook.md",
+      "keywords": [
+        [
+          "once"
+        ]
+      ],
+      "answer": "Yes, you should resubmit once for error OIC-SUB-5003 [2]. If it fails again, you must escalate [2][3][5].",
+      "retrieved": [
+        "07_oic_integration_runbook.md",
+        "07_oic_integration_runbook.md",
+        "05_month_end_close.md",
+        "03_procurement_and_purchase_orders.md",
+        "07_oic_integration_runbook.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 8,
+      "split": "dev",
+      "type": "fact",
+      "question": "How often does the Salesforce to Oracle subscription sync run?",
+      "source": "07_oic_integration_runbook.md",
+      "keywords": [
+        "15"
+      ],
+      "answer": "The Salesforce to Oracle subscription sync runs every 15 minutes [1].",
+      "retrieved": [
+        "07_oic_integration_runbook.md",
+        "06_subscription_billing_and_revenue.md",
+        "06_subscription_billing_and_revenue.md",
+        "06_subscription_billing_and_revenue.md",
+        "09_vendor_onboarding.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 9,
+      "split": "dev",
+      "type": "paraphrase",
+      "question": "How many vacation days can I carry over to next year?",
+      "source": "10_leave_and_attendance_policy.md",
+      "keywords": [
+        "10"
+      ],
+      "answer": "Up to 10 days of unused earned leave can be carried forward to the next year [2].",
+      "retrieved": [
+        "10_leave_and_attendance_policy.md",
+        "10_leave_and_attendance_policy.md",
+        "02_travel_policy.md",
+        "02_travel_policy.md",
+        "02_travel_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 10,
+      "split": "dev",
+      "type": "fact",
+      "question": "What are the standard payment terms for vendor invoices?",
+      "source": "04_invoice_processing_ap.md",
+      "keywords": [
+        "45"
+      ],
+      "answer": "Standard payment terms are 45 days from the invoice date [1].",
+      "retrieved": [
+        "04_invoice_processing_ap.md",
+        "04_invoice_processing_ap.md",
+        "06_subscription_billing_and_revenue.md",
+        "04_invoice_processing_ap.md",
+        "05_month_end_close.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 11,
+      "split": "dev",
+      "type": "fact",
+      "question": "By which business day must the monthly books be closed?",
+      "source": "05_month_end_close.md",
+      "keywords": [
+        [
+          "bd5",
+          "business day 5"
+        ]
+      ],
+      "answer": "The monthly books must be closed by business day 5 (BD5) of the following month [1].",
+      "retrieved": [
+        "05_month_end_close.md",
+        "10_leave_and_attendance_policy.md",
+        "02_travel_policy.md",
+        "05_month_end_close.md",
+        "04_invoice_processing_ap.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 12,
+      "split": "dev",
+      "type": "fact",
+      "question": "How much notice must a customer give to stop a subscription from auto-renewing?",
+      "source": "06_subscription_billing_and_revenue.md",
+      "keywords": [
+        "30"
+      ],
+      "answer": "A customer must give 30 days' notice before the renewal date [1].",
+      "retrieved": [
+        "06_subscription_billing_and_revenue.md",
+        "06_subscription_billing_and_revenue.md",
+        "03_procurement_and_purchase_orders.md",
+        "06_subscription_billing_and_revenue.md",
+        "07_oic_integration_runbook.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 13,
+      "split": "dev",
+      "type": "trap",
+      "question": "Within how many days of returning must I settle a travel advance?",
+      "source": "02_travel_policy.md",
+      "keywords": [
+        "15"
+      ],
+      "answer": "You must settle a travel advance within 15 days of returning [1].",
+      "retrieved": [
+        "02_travel_policy.md",
+        "02_travel_policy.md",
+        "09_vendor_onboarding.md",
+        "04_invoice_processing_ap.md",
+        "10_leave_and_attendance_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 14,
+      "split": "dev",
+      "type": "fact",
+      "question": "What documents does a foreign vendor need to provide?",
+      "source": "09_vendor_onboarding.md",
+      "keywords": [
+        [
+          "10f"
+        ],
+        [
+          "tax residency"
+        ]
+      ],
+      "answer": "Foreign vendors must provide a tax residency certificate and Form 10F [1].",
+      "retrieved": [
+        "09_vendor_onboarding.md",
+        "09_vendor_onboarding.md",
+        "03_procurement_and_purchase_orders.md",
+        "03_procurement_and_purchase_orders.md",
+        "04_invoice_processing_ap.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 15,
+      "split": "dev",
+      "type": "trap",
+      "question": "Can I paste customer financial data into a free AI tool?",
+      "source": "08_data_access_and_security_policy.md",
+      "keywords": [
+        [
+          "no",
+          "must not",
+          "not allowed",
+          "cannot"
+        ]
+      ],
+      "answer": "No, customer financial data is classified as Restricted, and Restricted data must not be entered into public AI tools or free-tier AI APIs [1][2].",
+      "retrieved": [
+        "08_data_access_and_security_policy.md",
+        "08_data_access_and_security_policy.md",
+        "06_subscription_billing_and_revenue.md",
+        "05_month_end_close.md",
+        "01_expense_reimbursement_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 16,
+      "split": "dev",
+      "type": "cross",
+      "question": "If I take a client to dinner during a business trip, which policy covers the cost?",
+      "source": "02_travel_policy.md",
+      "keywords": [
+        [
+          "fin-exp-01",
+          "expense reimbursement"
+        ]
+      ],
+      "answer": "Client meals during travel are claimed under the Expense Reimbursement Policy FIN-EXP-01 [2].",
+      "retrieved": [
+        "01_expense_reimbursement_policy.md",
+        "02_travel_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "02_travel_policy.md"
+      ],
+      "hit": true,
+      "rr": 0.5,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 17,
+      "split": "dev",
+      "type": "fact",
+      "question": "What is the monthly price of the PRO plan?",
+      "source": "06_subscription_billing_and_revenue.md",
+      "keywords": [
+        "2999"
+      ],
+      "answer": "The monthly price of the PRO plan is INR 2,999 [1].",
+      "retrieved": [
+        "06_subscription_billing_and_revenue.md",
+        "01_expense_reimbursement_policy.md",
+        "02_travel_policy.md",
+        "06_subscription_billing_and_revenue.md",
+        "03_procurement_and_purchase_orders.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 18,
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What is the company's maternity leave policy?",
+      "answer": "I don't know based on the documents.",
+      "retrieved": [
+        "01_expense_reimbursement_policy.md",
+        "10_leave_and_attendance_policy.md",
+        "10_leave_and_attendance_policy.md",
+        "10_leave_and_attendance_policy.md",
+        "05_month_end_close.md"
+      ],
+      "hit": null,
+      "rr": null,
+      "cited_ok": null,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 19,
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "How many employees does Nimbus Cloud have?",
+      "answer": "I don't know based on the documents.",
+      "retrieved": [
+        "10_leave_and_attendance_policy.md",
+        "06_subscription_billing_and_revenue.md",
+        "02_travel_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "07_oic_integration_runbook.md"
+      ],
+      "hit": null,
+      "rr": null,
+      "cited_ok": null,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 20,
+      "split": "dev",
+      "type": "trap",
+      "question": "What is the reimbursement limit for gym memberships?",
+      "source": "01_expense_reimbursement_policy.md",
+      "keywords": [
+        [
+          "not reimbursable",
+          "non-reimbursable",
+          "not reimbursed",
+          "cannot",
+          "no reimbursement",
+          "not covered"
+        ]
+      ],
+      "answer": "Gym memberships are non-reimbursable expenses [2].",
+      "retrieved": [
+        "01_expense_reimbursement_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "03_procurement_and_purchase_orders.md",
+        "02_travel_policy.md",
+        "01_expense_reimbursement_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 21,
+      "split": "dev",
+      "type": "code",
+      "question": "How many times can a failed OIC instance be resubmitted?",
+      "source": "07_oic_integration_runbook.md",
+      "keywords": [
+        [
+          "3",
+          "three"
+        ]
+      ],
+      "answer": "A failed OIC instance may be resubmitted a maximum of 3 times [1].",
+      "retrieved": [
+        "07_oic_integration_runbook.md",
+        "07_oic_integration_runbook.md",
+        "05_month_end_close.md",
+        "07_oic_integration_runbook.md",
+        "07_oic_integration_runbook.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 22,
+      "split": "dev",
+      "type": "fact",
+      "question": "What is the quantity tolerance in the three-way match?",
+      "source": "04_invoice_processing_ap.md",
+      "keywords": [
+        [
+          "no tolerance",
+          "no quantity tolerance",
+          "zero",
+          "must not exceed",
+          "cannot exceed"
+        ]
+      ],
+      "answer": "There is no tolerance; the invoiced quantity must not exceed the received quantity [1].",
+      "retrieved": [
+        "04_invoice_processing_ap.md",
+        "05_month_end_close.md",
+        "07_oic_integration_runbook.md",
+        "03_procurement_and_purchase_orders.md",
+        "03_procurement_and_purchase_orders.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 23,
+      "split": "dev",
+      "type": "fact",
+      "question": "When does the CFO review the management pack?",
+      "source": "05_month_end_close.md",
+      "keywords": [
+        [
+          "bd7",
+          "business day 7"
+        ]
+      ],
+      "answer": "The CFO reviews the management pack by BD7 [1].",
+      "retrieved": [
+        "05_month_end_close.md",
+        "09_vendor_onboarding.md",
+        "03_procurement_and_purchase_orders.md",
+        "08_data_access_and_security_policy.md",
+        "05_month_end_close.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 24,
+      "split": "dev",
+      "type": "unanswerable",
+      "question": "What is the interest rate on employee loans?",
+      "answer": "I don't know based on the documents.",
+      "retrieved": [
+        "01_expense_reimbursement_policy.md",
+        "09_vendor_onboarding.md",
+        "01_expense_reimbursement_policy.md",
+        "06_subscription_billing_and_revenue.md",
+        "04_invoice_processing_ap.md"
+      ],
+      "hit": null,
+      "rr": null,
+      "cited_ok": null,
+      "correct": true,
+      "error": null
+    }
+  ]
+}
