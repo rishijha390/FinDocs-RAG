@@ -1,0 +1,453 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "split": "test",
+  "config": {
+    "chunking": "fixed",
+    "add_title": false,
+    "filter_superseded": false,
+    "top_k": 5
+  },
+  "results": [
+    {
+      "id": 25,
+      "split": "test",
+      "type": "fact",
+      "question": "What is the hotel limit per night in Jaipur?",
+      "source": "02_travel_policy.md",
+      "keywords": [
+        "4500"
+      ],
+      "answer": "The hotel limit per night in Jaipur (classified as an \"Other Indian city\") is up to INR 4,500 [2].",
+      "retrieved": [
+        "11_travel_policy_v2_3_superseded.md",
+        "02_travel_policy.md",
+        "11_travel_policy_v2_3_superseded.md",
+        "02_travel_policy.md",
+        "12_us_office_travel_policy.md"
+      ],
+      "hit": true,
+      "rr": 0.5,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 26,
+      "split": "test",
+      "type": "fact",
+      "question": "Who approves an expense claim of INR 35,000?",
+      "source": "01_expense_reimbursement_policy.md",
+      "keywords": [
+        [
+          "department head"
+        ]
+      ],
+      "answer": "An expense claim of INR 35,000 needs approval from the department head [3].",
+      "retrieved": [
+        "01_expense_reimbursement_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "03_procurement_and_purchase_orders.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 27,
+      "split": "test",
+      "type": "code",
+      "question": "What should I do when an order fails with OIC-SUB-2210?",
+      "source": "07_oic_integration_runbook.md",
+      "keywords": [
+        [
+          "salesforce"
+        ]
+      ],
+      "answer": "When an order fails with OIC-SUB-2210 (Invalid plan code), you should correct the plan in Salesforce and not edit the staging table directly [5].",
+      "retrieved": [
+        "07_oic_integration_runbook.md",
+        "14_oic_runbook_v2_superseded.md",
+        "07_oic_integration_runbook.md",
+        "14_oic_runbook_v2_superseded.md",
+        "07_oic_integration_runbook.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 28,
+      "split": "test",
+      "type": "code",
+      "question": "What is the fix for error OIC-SUB-4401?",
+      "source": "07_oic_integration_runbook.md",
+      "keywords": [
+        [
+          "credential"
+        ]
+      ],
+      "answer": "The fix for error OIC-SUB-4401 is to rotate the credentials in the OIC connection and test the connection before resubmitting [4].",
+      "retrieved": [
+        "14_oic_runbook_v2_superseded.md",
+        "14_oic_runbook_v2_superseded.md",
+        "07_oic_integration_runbook.md",
+        "07_oic_integration_runbook.md",
+        "07_oic_integration_runbook.md"
+      ],
+      "hit": true,
+      "rr": 0.3333333333333333,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 29,
+      "split": "test",
+      "type": "paraphrase",
+      "question": "How many sick days do I get per year?",
+      "source": "10_leave_and_attendance_policy.md",
+      "keywords": [
+        "6"
+      ],
+      "answer": "Full-time employees receive 6 days of sick leave per calendar year [2].",
+      "retrieved": [
+        "10_leave_and_attendance_policy.md",
+        "10_leave_and_attendance_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "12_us_office_travel_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 30,
+      "split": "test",
+      "type": "paraphrase",
+      "question": "How far in advance do I need to book flights?",
+      "source": "02_travel_policy.md",
+      "keywords": [
+        [
+          "7",
+          "seven"
+        ]
+      ],
+      "answer": "For Nimbus Cloud Pvt. Ltd., flights must be booked at least 7 days before departure [1]. For the US office, flights must be booked at least 14 days before departure [2].",
+      "retrieved": [
+        "02_travel_policy.md",
+        "12_us_office_travel_policy.md",
+        "11_travel_policy_v2_3_superseded.md",
+        "02_travel_policy.md",
+        "11_travel_policy_v2_3_superseded.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 31,
+      "split": "test",
+      "type": "trap",
+      "question": "How quickly must a suspected data leak be reported?",
+      "source": "08_data_access_and_security_policy.md",
+      "keywords": [
+        [
+          "2 hours",
+          "two hours"
+        ]
+      ],
+      "answer": "Suspected data leaks must be reported to security@nimbuscloud.example within 2 hours of discovery [1][2].",
+      "retrieved": [
+        "08_data_access_and_security_policy.md",
+        "08_data_access_and_security_policy.md",
+        "08_data_access_and_security_policy.md",
+        "08_data_access_and_security_policy.md",
+        "07_oic_integration_runbook.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 32,
+      "split": "test",
+      "type": "fact",
+      "question": "How many quotations are needed for a purchase of INR 8,00,000?",
+      "source": "03_procurement_and_purchase_orders.md",
+      "keywords": [
+        [
+          "3",
+          "three"
+        ]
+      ],
+      "answer": "Purchases above INR 5,00,000 need at least three quotations and a comparison sheet reviewed by Procurement [1].",
+      "retrieved": [
+        "03_procurement_and_purchase_orders.md",
+        "15_procurement_policy_v3_superseded.md",
+        "01_expense_reimbursement_policy.md",
+        "15_procurement_policy_v3_superseded.md",
+        "03_procurement_and_purchase_orders.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 33,
+      "split": "test",
+      "type": "fact",
+      "question": "On which days are vendor payment runs?",
+      "source": "04_invoice_processing_ap.md",
+      "keywords": [
+        "tuesday",
+        "friday"
+      ],
+      "answer": "Payment runs happen every Tuesday and Friday [1][2].",
+      "retrieved": [
+        "04_invoice_processing_ap.md",
+        "04_invoice_processing_ap.md",
+        "01_expense_reimbursement_policy.md",
+        "06_subscription_billing_and_revenue.md",
+        "03_procurement_and_purchase_orders.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 34,
+      "split": "test",
+      "type": "fact",
+      "question": "What happens to accruals at the start of the next period?",
+      "source": "05_month_end_close.md",
+      "keywords": [
+        [
+          "revers"
+        ]
+      ],
+      "answer": "Accruals are reversed automatically on the first day of the next period [1].",
+      "retrieved": [
+        "05_month_end_close.md",
+        "01_expense_reimbursement_policy.md",
+        "05_month_end_close.md",
+        "04_invoice_processing_ap.md",
+        "06_subscription_billing_and_revenue.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 35,
+      "split": "test",
+      "type": "fact",
+      "question": "How long does standard vendor onboarding take?",
+      "source": "09_vendor_onboarding.md",
+      "keywords": [
+        [
+          "5",
+          "five"
+        ]
+      ],
+      "answer": "Standard vendor onboarding is completed within 5 business days of receiving all documents [1].",
+      "retrieved": [
+        "09_vendor_onboarding.md",
+        "04_invoice_processing_ap.md",
+        "03_procurement_and_purchase_orders.md",
+        "10_leave_and_attendance_policy.md",
+        "09_vendor_onboarding.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 36,
+      "split": "test",
+      "type": "fact",
+      "question": "How are mid-month plan upgrades billed?",
+      "source": "06_subscription_billing_and_revenue.md",
+      "keywords": [
+        [
+          "pro-rata",
+          "prorata",
+          "pro rata"
+        ]
+      ],
+      "answer": "Mid-month upgrades are billed pro-rata from the upgrade date [1].",
+      "retrieved": [
+        "06_subscription_billing_and_revenue.md",
+        "06_subscription_billing_and_revenue.md",
+        "01_expense_reimbursement_policy.md",
+        "02_travel_policy.md",
+        "11_travel_policy_v2_3_superseded.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 37,
+      "split": "test",
+      "type": "code",
+      "question": "When should a failed integration order be escalated to the integration lead?",
+      "source": "07_oic_integration_runbook.md",
+      "keywords": [
+        [
+          "4 hours",
+          "four hours"
+        ]
+      ],
+      "answer": "A failed integration order should be escalated to the integration lead (Level 2) if it is not resolved within 4 hours or if more than 20 orders are affected [1][3].",
+      "retrieved": [
+        "07_oic_integration_runbook.md",
+        "05_month_end_close.md",
+        "07_oic_integration_runbook.md",
+        "14_oic_runbook_v2_superseded.md",
+        "07_oic_integration_runbook.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 38,
+      "split": "test",
+      "type": "unanswerable",
+      "question": "What is the dress code at Nimbus Cloud?",
+      "answer": "I don't know based on the documents.",
+      "retrieved": [
+        "11_travel_policy_v2_3_superseded.md",
+        "12_us_office_travel_policy.md",
+        "02_travel_policy.md",
+        "10_leave_and_attendance_policy.md",
+        "15_procurement_policy_v3_superseded.md"
+      ],
+      "hit": null,
+      "rr": null,
+      "cited_ok": null,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 39,
+      "split": "test",
+      "type": "unanswerable",
+      "question": "Which bank does Nimbus Cloud use for payroll?",
+      "answer": "I don't know based on the documents.",
+      "retrieved": [
+        "04_invoice_processing_ap.md",
+        "06_subscription_billing_and_revenue.md",
+        "12_us_office_travel_policy.md",
+        "05_month_end_close.md",
+        "11_travel_policy_v2_3_superseded.md"
+      ],
+      "hit": null,
+      "rr": null,
+      "cited_ok": null,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 40,
+      "split": "test",
+      "type": "trap",
+      "question": "How often must service account passwords be rotated?",
+      "source": "08_data_access_and_security_policy.md",
+      "keywords": [
+        "90"
+      ],
+      "answer": "Service account passwords must be rotated every 90 days [1].",
+      "retrieved": [
+        "08_data_access_and_security_policy.md",
+        "06_subscription_billing_and_revenue.md",
+        "14_oic_runbook_v2_superseded.md",
+        "10_leave_and_attendance_policy.md",
+        "09_vendor_onboarding.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 44,
+      "split": "test",
+      "type": "audience",
+      "question": "How far in advance must US office employees book flights?",
+      "source": "12_us_office_travel_policy.md",
+      "keywords": [
+        [
+          "14",
+          "fourteen"
+        ]
+      ],
+      "answer": "US office employees must book flights through the US travel portal at least 14 days before departure [1].",
+      "retrieved": [
+        "12_us_office_travel_policy.md",
+        "02_travel_policy.md",
+        "11_travel_policy_v2_3_superseded.md",
+        "02_travel_policy.md",
+        "10_leave_and_attendance_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    },
+    {
+      "id": 45,
+      "split": "test",
+      "type": "audience",
+      "question": "Are certifications reimbursed for contractors?",
+      "source": "13_contractor_expense_policy.md",
+      "keywords": [
+        [
+          "not reimbursed",
+          "no",
+          "not covered"
+        ]
+      ],
+      "answer": "No, certifications and training are not reimbursed for contractors [4].",
+      "retrieved": [
+        "13_contractor_expense_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "01_expense_reimbursement_policy.md",
+        "13_contractor_expense_policy.md",
+        "02_travel_policy.md"
+      ],
+      "hit": true,
+      "rr": 1.0,
+      "cited_ok": true,
+      "correct": true,
+      "error": null
+    }
+  ]
+}
