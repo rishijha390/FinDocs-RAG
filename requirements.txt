@@ -1,0 +1,6 @@
+chromadb
+google-genai
+python-dotenv
+streamlit
+pytest
+pysqlite3-binary; sys_platform == "linux"
