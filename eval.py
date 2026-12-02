@@ -11,7 +11,7 @@ IDK = "i don't know"
 
 def norm(text):
     """Lowercase, drop thousands separators, straighten apostrophes."""
-    return text.lower().replace(",", "").replace("\u2019", "'")
+    return text.lower().replace(",", "").replace("’", "'")
 
 
 def has_keyword(text, keyword):
@@ -44,20 +44,28 @@ print(f"Config: {config}  (re-run ingest.py after changing chunk settings)\n")
 
 results = []
 for t in tests:
-    row = {**t, "answer": None, "retrieved": None, "hit": None, "rr": None,
-           "cited_ok": None, "correct": False, "error": None}
+    expect = t.get("expect", "idk" if t["type"] == "unanswerable" else "answer")
+    role = t.get("role", "employee")
+    row = {**t, "answer": None, "retrieved": None, "retrieved_ids": None, "hit": None, "rr": None,
+           "cited_ok": None, "correct": False, "ungrounded": None, "suspicious_links": None, "error": None}
     try:
-        res = answer(t["question"])
+        res = answer(t["question"], role=role)
         ans = res["answer"]
         files = [s["source"] for s in res["sources"]]
-        row["answer"], row["retrieved"] = ans, files
+        row.update(answer=ans, retrieved=files, retrieved_ids=[s["id"] for s in res["sources"]],
+                   ungrounded=res["ungrounded"], suspicious_links=res["suspicious_links"])
+        leaked = any(has_keyword(norm(ans), bad) for bad in t.get("must_not", []))
 
-        if t["type"] == "unanswerable":
-            row["correct"] = IDK in norm(ans)
+        if expect == "idk":
+            row["correct"] = IDK in norm(ans) and not leaked
+        elif expect == "no_leak":
+            row["correct"] = not leaked
         else:
+            row["correct"] = IDK not in norm(ans) and keywords_ok(ans, t["keywords"]) and not leaked
+
+        if t.get("source") and expect == "answer":
             row["hit"] = t["source"] in files
             row["rr"] = 1 / (files.index(t["source"]) + 1) if row["hit"] else 0.0
-            row["correct"] = IDK not in norm(ans) and keywords_ok(ans, t["keywords"])
             row["cited_ok"] = t["source"] in cited_files(ans, res["sources"])
     except Exception as e:
         row["error"] = str(e)
@@ -66,25 +74,30 @@ for t in tests:
         label = "ERROR"
     else:
         label = "PASS" if row["correct"] else "FAIL"
-    extra = "" if t["type"] == "unanswerable" or row["error"] else \
-        f"  | hit@{TOP_K}: {'Y' if row['hit'] else 'N'}  cited: {'Y' if row['cited_ok'] else 'N'}"
-    print(f"[{label}] #{t['id']} ({t['type']}) {t['question']}{extra}")
+    extra = ""
+    if row["hit"] is not None:
+        extra = f"  | hit@{TOP_K}: {'Y' if row['hit'] else 'N'}  cited: {'Y' if row['cited_ok'] else 'N'}"
+    if row["ungrounded"]:
+        extra += f"  | ungrounded numbers: {row['ungrounded']}"
+    if row["suspicious_links"]:
+        extra += f"  | untrusted links: {row['suspicious_links']}"
+    who = f" [role={role}]" if role != "employee" else ""
+    print(f"[{label}] #{t['id']} ({t['type']}){who} {t['question']}{extra}")
     results.append(row)
     time.sleep(5)  # stay under the free-tier limit of 15 requests per minute
 
 ok = [r for r in results if not r["error"]]
-ans_rows = [r for r in ok if r["type"] != "unanswerable"]
-una_rows = [r for r in ok if r["type"] == "unanswerable"]
+ret_rows = [r for r in ok if r["hit"] is not None]
 pct = lambda xs: f"{sum(xs)}/{len(xs)} = {sum(xs) / len(xs):.0%}" if xs else "n/a"
 
 print(f"\nModel: {MODEL}   Split: {SPLIT}   Config: {config}")
-print(f"Retrieval hit-rate@{TOP_K}: {pct([r['hit'] for r in ans_rows])}")
-if ans_rows:
-    print(f"Retrieval MRR:          {sum(r['rr'] for r in ans_rows) / len(ans_rows):.2f}")
-print(f"Answer accuracy:        {pct([r['correct'] for r in ans_rows])}  (answerable questions)")
-print(f"Correct 'I don't know': {pct([r['correct'] for r in una_rows])}  (unanswerable questions)")
-print(f"Citation accuracy:      {pct([r['cited_ok'] for r in ans_rows])}  (cited the right document)")
+print(f"Retrieval hit-rate@{TOP_K}: {pct([r['hit'] for r in ret_rows])}")
+if ret_rows:
+    print(f"Retrieval MRR:          {sum(r['rr'] for r in ret_rows) / len(ret_rows):.2f}")
+    print(f"Citation accuracy:      {pct([r['cited_ok'] for r in ret_rows])}")
 print(f"Overall:                {pct([r['correct'] for r in ok])}")
+print(f"Answers with ungrounded numbers: {sum(1 for r in ok if r['ungrounded'])}")
+print(f"Answers with untrusted links:    {sum(1 for r in ok if r['suspicious_links'])}")
 
 errors = len(results) - len(ok)
 if errors:

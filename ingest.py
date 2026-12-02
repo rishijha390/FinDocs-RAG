@@ -8,18 +8,21 @@ COLLECTION = "findocs"
 
 # ---- Phase 4 switches ----
 CHUNKING = "section"   # "fixed" or "section"
-ADD_TITLE = True       # prefix each section chunk with its document title
+ADD_TITLE = True       # prefix each section chunk with its title and header (version, date, status)
 CHUNK_SIZE = 500       # used only when CHUNKING = "fixed"
 OVERLAP = 100
 
 
 def doc_metadata(text):
-    """Read status and audience from the document's header line."""
-    header = text.splitlines()[1] if len(text.splitlines()) > 1 else ""
+    """Read status, audience and access level from the document's header line."""
+    lines = text.splitlines()
+    header = lines[1] if len(lines) > 1 else ""
     status = "superseded" if "SUPERSEDED" in header.upper() else "current"
-    m = re.search(r"Applies to:\s*(.+)$", header)
+    m = re.search(r"Applies to:\s*([^·]+)", header)
     applies_to = m.group(1).strip() if m else "all employees"
-    return {"status": status, "applies_to": applies_to}
+    a = re.search(r"Access:\s*([^·]+)", header)
+    access = "hr" if a and "hr" in a.group(1).lower() else "all"
+    return {"status": status, "applies_to": applies_to, "access": access}
 
 
 def chunk_fixed(text, size=CHUNK_SIZE, overlap=OVERLAP):
@@ -65,11 +68,12 @@ def main():
         raise SystemExit(f"No .md files found in '{DOCS_DIR.resolve()}'. Check the docs folder.")
 
     ids, docs, metas = [], [], []
-    counts = {"current": 0, "superseded": 0}
+    counts = {"current": 0, "superseded": 0, "hr_only": 0}
     for path in files:
         text = path.read_text(encoding="utf-8")
         meta = doc_metadata(text)
         counts[meta["status"]] += 1
+        counts["hr_only"] += meta["access"] == "hr"
         pieces = chunk_fixed(text) if CHUNKING == "fixed" else chunk_sections(text)
         for i, (section, chunk) in enumerate(pieces):
             ids.append(f"{path.stem}-{i}")
@@ -78,7 +82,7 @@ def main():
 
     collection.add(ids=ids, documents=docs, metadatas=metas)
     print(f"Indexed {len(ids)} chunks from {len(files)} documents "
-          f"({counts['current']} current, {counts['superseded']} superseded; "
+          f"({counts['current']} current, {counts['superseded']} superseded, {counts['hr_only']} HR-only; "
           f"chunking={CHUNKING}, add_title={ADD_TITLE})")
 
 

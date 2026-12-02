@@ -1,4 +1,4 @@
-import os, re, time
+import os, re, sys, time
 import chromadb
 from dotenv import load_dotenv
 from google import genai
@@ -8,7 +8,9 @@ load_dotenv()
 client = genai.Client(http_options=types.HttpOptions(timeout=60_000))
 MODEL = os.getenv("MODEL_NAME", "gemini-3.5-flash-lite")
 TOP_K = 5
-FILTER_SUPERSEDED = True   # search only current documents, unless the question asks about the past
+FILTER_SUPERSEDED = True    # search only current documents, unless the question asks about the past
+MAX_QUESTION_CHARS = 500
+TRUSTED_EMAIL_DOMAIN = "nimbuscloud.example"
 
 collection = chromadb.PersistentClient(path="chroma_db").get_collection("findocs")
 
@@ -31,13 +33,48 @@ def wants_history(question):
     return bool(HISTORY_WORDS.search(question))
 
 
-def retrieve(question, k=TOP_K):
-    use_filter = FILTER_SUPERSEDED and not wants_history(question)
-    where = {"status": "current"} if use_filter else None
-    res = collection.query(query_texts=[question], n_results=k, where=where)
+def build_where(question, role="employee"):
+    """Metadata filters applied BEFORE retrieval: version status and access level."""
+    conditions = []
+    if FILTER_SUPERSEDED and not wants_history(question):
+        conditions.append({"status": "current"})
+    if role != "hr":
+        conditions.append({"access": "all"})   # HR-only documents are invisible to other roles
+    if not conditions:
+        return None
+    return conditions[0] if len(conditions) == 1 else {"$and": conditions}
+
+
+def retrieve(question, k=TOP_K, role="employee"):
+    res = collection.query(query_texts=[question], n_results=k, where=build_where(question, role))
     return [{"id": i, "text": d, "source": m["source"], "chunk": m["chunk"],
              "section": m.get("section", ""), "status": m.get("status", "")}
             for i, d, m in zip(res["ids"][0], res["documents"][0], res["metadatas"][0])]
+
+
+# ---- output checks (deterministic, no LLM) ----
+NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def numbers_in(text):
+    return {n.replace(",", "").rstrip(".") for n in NUMBER.findall(text)}
+
+
+def ungrounded_numbers(answer_text, chunks, question=""):
+    """Numbers in the answer that appear in neither the retrieved sources nor the question."""
+    body = re.sub(r"\[\d+\]", " ", answer_text)
+    allowed = numbers_in(" ".join(c["text"] for c in chunks) + " " + question)
+    return sorted(n for n in numbers_in(body) if n not in allowed)
+
+
+def bad_citations(answer_text, n_sources):
+    cited = {int(x) for x in re.findall(r"\[(\d+)\]", answer_text)}
+    return sorted(x for x in cited if x < 1 or x > n_sources)
+
+
+def suspicious_links(answer_text):
+    found = re.findall(r"[\w.+-]+@[\w-]+\.[\w.-]+|https?://\S+", answer_text)
+    return [f for f in found if TRUSTED_EMAIL_DOMAIN not in f]
 
 
 def call_llm(system, prompt, retries=4):
@@ -56,33 +93,49 @@ def call_llm(system, prompt, retries=4):
     raise RuntimeError("LLM unavailable after retries, please try again later.")
 
 
-def answer(question):
-    chunks = retrieve(question)
+def answer(question, role="employee"):
+    q = question.strip()
+    if not q or len(q) > MAX_QUESTION_CHARS:
+        return {"answer": f"Please ask a question of 1 to {MAX_QUESTION_CHARS} characters.",
+                "sources": [], "history_mode": False, "ungrounded": [], "bad_citations": [],
+                "suspicious_links": [], "rejected": True}
+
+    chunks = retrieve(q, role=role)
     context = "\n\n".join(
         f"[{n}] (source: {c['source']}"
         + (f", section: {c['section']}" if c["section"] else "")
         + (f", status: {c['status']}" if c["status"] else "")
         + f")\n{c['text']}"
         for n, c in enumerate(chunks, start=1))
-    prompt = f"<sources>\n{context}\n</sources>\n\nQuestion: {question}"
-    return {"answer": call_llm(SYSTEM, prompt).strip(), "sources": chunks,
-            "history_mode": wants_history(question)}
+    prompt = f"<sources>\n{context}\n</sources>\n\nQuestion: {q}"
+    text = call_llm(SYSTEM, prompt).strip()
+    return {"answer": text, "sources": chunks, "history_mode": wants_history(q),
+            "ungrounded": ungrounded_numbers(text, chunks, q),
+            "bad_citations": bad_citations(text, len(chunks)),
+            "suspicious_links": suspicious_links(text), "rejected": False}
 
 
 if __name__ == "__main__":
+    role = sys.argv[1] if len(sys.argv) > 1 else "employee"   # python rag.py hr
+    print(f"Role: {role}")
     while True:
         question = input("\nAsk a question (or 'exit'): ").strip()
         if question.lower() == "exit":
             break
         try:
-            res = answer(question)
+            res = answer(question, role=role)
         except RuntimeError as e:
             print(e)
             continue
         if res["history_mode"]:
             print("(historical question: searching superseded versions too)")
         print("\nAnswer:", res["answer"])
-        print("\nSources:")
+        if res["ungrounded"]:
+            print(f"WARNING: numbers not found in the sources: {res['ungrounded']}")
+        if res["suspicious_links"]:
+            print(f"WARNING: untrusted links or emails in the answer: {res['suspicious_links']}")
+        if res["sources"]:
+            print("\nSources:")
         for n, c in enumerate(res["sources"], start=1):
             section = f" §{c['section']}" if c["section"] else f" (chunk {c['chunk']})"
             print(f"  [{n}] {c['source']}{section}")
