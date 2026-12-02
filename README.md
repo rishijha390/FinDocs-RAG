@@ -2,7 +2,7 @@
 
 A RAG assistant that answers questions about a company's finance, travel, procurement, HR and Oracle Integration Cloud (OIC) policies, with citations, an "I don't know" fallback, role-based access and measured retrieval quality.
 
-**Live demo:** https://askyourpolicies.streamlit.app
+**Live demo:** https://askyourpolicies.streamlit.app/
 
 The 17 documents are synthetic, for a fictional company, and were designed to be hard: superseded policy versions, US-office and contractor variants, an HR-only file, and a wiki page with a planted prompt injection.
 
